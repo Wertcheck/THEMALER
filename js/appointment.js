@@ -14,6 +14,8 @@ if (dialog) {
   let cursor = ''; // the day that takes keyboard focus
   let inquiryReference = null;
   let sending = false;
+  let opener = null;
+  let openedAt = 0;
   let unseen = false; // the answer arrived while the dialog was closed
   let shownAt = 0;
   let request = { body: '', key: '' };
@@ -74,6 +76,14 @@ if (dialog) {
     if (focus) body.querySelector(`[data-date="${cursor}"]`).focus();
   }
 
+  /** The new month comes from the side it lies on. */
+  function turn(to) {
+    if (to !== month && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      $('tbody').animate({ opacity: [0, 1], translate: [`${to > month ? 14 : -14}px 0`, '0 0'] }, { duration: 220, easing: 'ease-out' });
+    }
+    month = to;
+  }
+
   function renderWindows() {
     const earlier = checked('window');
     const ids = offer.days.get(picked) ?? [];
@@ -117,7 +127,10 @@ if (dialog) {
       const lost = picked && !offer.days.has(picked);
       if (lost) picked = '';
       const [first, last] = months();
-      if (!month || month < first || month > last) month = first;
+      if (!month || month < first || month > last) {
+        // At the end of a month the next one offers more than a handful of crossed-out days.
+        month = first < last && [...offer.days.keys()].filter((d) => d.startsWith(first)).length < 5 ? shiftMonth(first, 1) : first;
+      }
       load.hidden = true;
       $('table').hidden = false;
       render();
@@ -143,9 +156,10 @@ if (dialog) {
   dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
   dialog.addEventListener('click', (e) => {
     const target = e.target.closest('button');
-    if ((pressedOutside && outside(e)) || target?.hasAttribute('data-close')) return dialog.close();
+    // A double click on the opener must not close what the first click opened.
+    if ((pressedOutside && outside(e) && Date.now() - openedAt > 400) || target?.hasAttribute('data-close')) return dialog.close();
     if (target?.dataset.date) return pick(target.dataset.date);
-    if (target?.dataset.month) { month = shiftMonth(month, Number(target.dataset.month)); render(); }
+    if (target?.dataset.month) { turn(shiftMonth(month, Number(target.dataset.month))); render(); }
   });
   $('table').addEventListener('keydown', (e) => {
     const from = e.target.dataset?.date;
@@ -165,12 +179,14 @@ if (dialog) {
     const [first, last] = months();
     if (to.slice(0, 7) < first || to.slice(0, 7) > last) return;
     cursor = to;
-    month = to.slice(0, 7);
+    turn(to.slice(0, 7));
     render(true);
   });
 
   /* Steps */
   function view(name, focus = true) {
+    dialog.classList.toggle('moved', focus);
+    dialog.dataset.direction = name === 'when' ? 'back' : 'forward';
     when.hidden = name !== 'when';
     who.hidden = name !== 'who';
     form.hidden = name === 'done';
@@ -235,6 +251,7 @@ if (dialog) {
     }
     const sent = summary(); // what is sent is what gets confirmed
     sending = submit.disabled = back.disabled = who.inert = true;
+    submit.setAttribute('aria-busy', 'true');
     submit.textContent = 'Wird gesendet …';
     fail('');
     try {
@@ -268,14 +285,20 @@ if (dialog) {
       submit.focus();
     } finally {
       sending = submit.disabled = back.disabled = who.inert = false;
+      submit.removeAttribute('aria-busy');
       submit.textContent = 'Terminanfrage senden';
     }
   });
 
   /* Opening: from any link, or from another page via /#termin */
-  function open(record = true) {
+  function open(record = true, type = '') {
     if (dialog.open) return;
     if (form.hidden && !unseen) view('when', false);
+    const wanted = type && form.querySelector(`[name="type"][value="${type}"]`);
+    if (wanted && !wanted.checked && !sending) {
+      wanted.checked = true;
+      if (!who.hidden) view('when', false);
+    }
     // "Back" closes the dialog instead of leaving the page.
     if (record) history.pushState({ ...history.state, dialog: true }, '');
     // Do not ask twice for what was already typed into the wizard.
@@ -283,18 +306,26 @@ if (dialog) {
       const own = form.elements.namedItem(name);
       if (!own.value) own.value = wizard?.elements.namedItem(name)?.value ?? '';
     }
+    openedAt = Date.now();
     dialog.showModal();
     (unseen ? done.querySelector('h3') : $('#t-title')).focus();
     unseen = false;
     refresh();
   }
-  dialog.addEventListener('close', () => { if (history.state?.dialog) history.back(); });
+  dialog.addEventListener('close', () => {
+    if (history.state?.dialog) history.back();
+    // The link that opened it may sit in a menu or note that has closed since.
+    if (opener && !opener.checkVisibility()) {
+      (opener.closest('.menu')?.querySelector('summary') ?? document.querySelector(`[popovertarget="${opener.closest('[popover]')?.id}"]`))?.focus();
+    }
+  });
   window.addEventListener('popstate', (e) => {
     if (e.state?.dialog) open(false);
     else if (dialog.open) dialog.close();
   });
   document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-appointment]')) { e.preventDefault(); open(); }
+    const link = e.target.closest('[data-appointment]');
+    if (link) { e.preventDefault(); opener = link; open(true, link.dataset.appointment); }
   });
   document.addEventListener('inquiry-sent', (e) => {
     inquiryReference = e.detail.reference;

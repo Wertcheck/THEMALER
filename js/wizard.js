@@ -5,7 +5,7 @@ const progress = [...document.querySelectorAll('.progress li')];
 const back = form.querySelector('[data-back]');
 const next = form.querySelector('[data-next]');
 const submit = form.querySelector('[data-submit]');
-const visitLink = form.querySelector('[data-visit]');
+const visit = form.querySelector('[data-visit]');
 const formError = document.getElementById('form-error');
 const fileInput = document.getElementById('f-files');
 const fileList = document.getElementById('files');
@@ -26,7 +26,6 @@ let uploads = []; // { id, name, bytes, state: 'uploading' | 'done' }
 let sending = false;
 // The one button that moves the wizard on; it names where it leads.
 const nextLabels = ['Projekt planen', 'Weiter zu Fotos', 'Weiter zum Ort', 'Weiter zum Kontakt', 'Angaben prüfen', ''];
-let visitOnly = false;
 let editing = false; // true after "Ändern" in the summary
 // The server accepts few parallel uploads per visitor, so the rest waits its turn.
 const MAX_ACTIVE = 2;
@@ -39,8 +38,12 @@ const value = (name) => {
   const field = form.elements.namedItem(name);
   return field instanceof RadioNodeList ? field.value : (field?.value ?? '').trim();
 };
+// Same rule as parseDecimal on the server: "1.250" is above a thousand, "84.5" is not.
+function decimal(text) {
+  if (/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(text)) return Number(text.replaceAll('.', '').replace(',', '.'));
+  return /^\d+([.,]\d+)?$/.test(text) ? Number(text.replace(',', '.')) : NaN;
+}
 const chosenServices = () => [...form.querySelectorAll('[name="services"]:checked')].map((i) => i.value);
-const siteVisit = () => document.getElementById('f-siteVisit')?.checked ?? false;
 
 function setError(name, message) {
   const slot = document.getElementById(`e-${name}`);
@@ -48,23 +51,24 @@ function setError(name, message) {
     slot.textContent = message ?? '';
     slot.hidden = !message;
   }
-  for (const control of form.querySelectorAll(`[name="${name}"]`)) {
+  for (const control of name === 'files' ? [fileInput] : form.querySelectorAll(`[name="${name}"]`)) {
     if (message) control.setAttribute('aria-invalid', 'true');
     else control.removeAttribute('aria-invalid');
   }
 }
 
+const WAIT = 'Bitte warten Sie, bis die Uploads abgeschlossen sind.';
 const rules = {
   1: { services: () => (chosenServices().length ? '' : 'Bitte wählen Sie mindestens eine Leistung.') },
   2: {
     propertyType: () => (value('propertyType') ? '' : 'Bitte wählen Sie die Art des Objekts.'),
     areaSqm: () => {
-      const raw = value('areaSqm').replace(',', '.');
-      return !raw || (Number(raw) >= 1 && Number(raw) <= 100000) ? '' : 'Bitte eine Fläche zwischen 1 und 100.000 m² angeben.';
+      const area = decimal(value('areaSqm'));
+      return !value('areaSqm') || (area >= 1 && area <= 100000) ? '' : 'Bitte eine Fläche zwischen 1 und 100.000 m² angeben.';
     },
     condition: () => (value('condition') ? '' : 'Bitte wählen Sie den Zustand.'),
   },
-  3: { files: () => (uploads.some((u) => u.state === 'uploading') ? 'Bitte warten Sie, bis die Uploads abgeschlossen sind.' : '') },
+  3: { files: () => (uploads.some((u) => u.state === 'uploading') ? WAIT : '') },
   4: {
     postalCode: () => (/^\d{5}$/.test(value('postalCode')) ? '' : 'Die Postleitzahl hat fünf Ziffern.'),
     city: () => (value('city') ? '' : 'Bitte geben Sie den Ort an.'),
@@ -76,7 +80,7 @@ const rules = {
     email: () => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value('email')) ? '' : 'Bitte prüfen Sie die E-Mail-Adresse.'),
     phone: () => {
       if (!value('phone')) return value('preferredChannel') === 'phone' ? 'Für einen Rückruf brauchen wir Ihre Telefonnummer.' : '';
-      return /^\+?[0-9 ()/.-]{6,30}$/.test(value('phone')) ? '' : 'Bitte prüfen Sie die Telefonnummer.';
+      return /^\+?[0-9 ()/.-]{6,30}$/.test(value('phone')) && value('phone').replace(/\D/g, '').length >= 5 ? '' : 'Bitte prüfen Sie die Telefonnummer.';
     },
   },
 };
@@ -96,9 +100,9 @@ function validate(step) {
 }
 
 function show(step, focus = true, record = focus) {
-  if (step === 1) visitOnly = false;
   if (step === panels.length) editing = false;
-  if (record && step !== current) history.pushState({ step, visitOnly, editing }, '');
+  if (record && step !== current) history.pushState({ step, editing }, '');
+  form.dataset.direction = step < current ? 'back' : 'forward';
   current = step;
   form.classList.toggle('moved', focus);
   panels.forEach((p) => { p.hidden = Number(p.dataset.step) !== step; });
@@ -111,14 +115,17 @@ function show(step, focus = true, record = focus) {
   next.hidden = step === panels.length;
   next.firstChild.textContent = `${editing ? 'Zur Zusammenfassung' : nextLabels[step - 1]} `;
   submit.hidden = step !== panels.length;
-  if (visitLink) visitLink.hidden = step > 3;
+  if (visit) visit.hidden = step > 1;
   form.querySelector('[data-direct]').hidden = step < 5;
   formError.hidden = true;
   if (step === panels.length) renderSummary();
+  form.querySelector('.fresh')?.classList.remove('fresh');
   if (focus) {
     panels[step - 1].querySelector('h3').focus({ preventScroll: true });
     const card = document.getElementById('anfrage');
-    if (card.getBoundingClientRect().top < 0) card.scrollIntoView();
+    const { top } = card.getBoundingClientRect();
+    // Phone and tablet: the card starts below the photo, so the new step moves up to where it can be read.
+    if (top < 0 || (matchMedia('(max-width: 1020px)').matches && top > 100)) card.scrollIntoView();
   }
 }
 
@@ -140,8 +147,7 @@ function renderSummary() {
     ['Ort', [value('street'), `${value('postalCode')} ${value('city')}`].filter(Boolean).join(', '), 4],
     ['Zeitraum', labelOf('timeframe'), 4],
     ['Kontakt', [value('name'), value('customerType') === 'business' ? value('company') : '', value('email'), value('phone')].filter(Boolean).join('\n'), 5],
-    ['Besichtigung', siteVisit() ? 'Ja, bitte' : 'Nein', 0],
-  ].filter(([, text]) => !(visitOnly && text === 'noch offen'));
+  ];
   for (const [term, text, step] of rows) {
     if (!text) continue;
     const row = document.createElement('div');
@@ -157,7 +163,6 @@ function renderSummary() {
       edit.textContent = 'Ändern';
       edit.setAttribute('aria-label', `${term} ändern`);
       edit.addEventListener('click', () => {
-        if (step < 3) visitOnly = false; // filling in the project turns it into a full request
         editing = true;
         show(step);
       });
@@ -191,6 +196,7 @@ async function api(method, url, body, token) {
     method,
     headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) },
     body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(60_000),
   });
   const data = response.status === 204 ? null : await response.json().catch(() => null);
   return { ok: response.ok, status: response.status, data };
@@ -314,16 +320,19 @@ async function upload(file) {
     entry.id = result.id;
     entry.state = 'done';
     bar.remove();
+    item.classList.add('stored');
     state.textContent = 'Hochgeladen';
   } catch (error) {
     if (!entry.gone) fail(error.message);
   } finally {
+    // "Please wait" has served its purpose once nothing is under way.
+    if (document.getElementById('e-files').textContent === WAIT) setError('files', rules[3].files());
     release();
   }
 }
 
 function payload() {
-  const data = { services: chosenServices(), siteVisit: siteVisit() };
+  const data = { services: chosenServices() };
   for (const name of ['propertyType', 'rooms', 'areaSqm', 'dimensions', 'condition', 'finish', 'requirements',
     'postalCode', 'city', 'street', 'timeframe', 'customerType', 'company', 'name', 'email', 'preferredChannel', 'phone', 'hp_field']) {
     data[name] = value(name);
@@ -331,28 +340,44 @@ function payload() {
   return data;
 }
 
+/** What is being sent is what gets confirmed: nothing can be changed meanwhile. */
+function lock(on) {
+  back.disabled = on;
+  for (const panel of panels) panel.inert = on;
+}
+
 async function send() {
   if (sending) return;
-  const required = visitOnly ? [3, 4, 5] : [1, 2, 3, 4, 5];
-  for (const step of required) {
+  for (let step = 1; step < panels.length; step++) {
     show(step, false);
     if (!validate(step)) return;
   }
   show(panels.length, false);
   sending = true;
+  lock(true);
   submit.disabled = true;
+  submit.setAttribute('aria-busy', 'true');
   submit.textContent = 'Wird gesendet …';
   try {
-    const { draftId, token } = await ensureDraft();
     const fileIds = uploads.filter((u) => u.state === 'done').map((u) => u.id);
-    const { ok, data } = await api('POST', '/api/v1/inquiries', { ...payload(), draftId, fileIds }, token);
-    if (ok) return finished(data.reference);
+    const sent = payload();
+    const { draftId, token } = await ensureDraft();
+    const { ok, data } = await api('POST', '/api/v1/inquiries', { ...sent, draftId, fileIds }, token);
+    if (ok) return finished(data.reference, sent);
     const error = data?.error;
     if (error?.code === 'validation') {
       const names = Object.keys(error.fields);
       show(Math.min(...names.map(stepOf).filter(Boolean), panels.length));
       for (const name of names) setError(name, error.fields[name]);
       form.querySelector('[aria-invalid="true"]')?.focus();
+    } else if (error?.code === 'already_received') {
+      // The files belong to the first inquiry; a further one starts afresh.
+      const files = uploads.length > 0;
+      draft = null;
+      uploads = [];
+      fileList.replaceChildren();
+      renderSummary();
+      if (files) error.message += ' Dateien fügen Sie bitte neu hinzu.';
     } else if (error?.code === 'draft_not_found') {
       draft = null;
       uploads = [];
@@ -368,19 +393,26 @@ async function send() {
     formError.hidden = false;
   } finally {
     sending = false;
+    lock(false);
     submit.disabled = false;
+    submit.removeAttribute('aria-busy');
     submit.textContent = 'Unverbindlich anfragen';
+    // The pressed button lost the focus while it was disabled.
+    if (!form.hidden && current === panels.length && document.activeElement === document.body) submit.focus();
   }
 }
 
-function finished(reference) {
+function finished(reference, sent) {
   document.getElementById('reference').textContent = reference;
   // Lets the appointment dialog continue without asking again.
   document.dispatchEvent(new CustomEvent('inquiry-sent', {
-    detail: { reference, name: value('name'), email: value('email'), phone: value('phone'), postalCode: value('postalCode') },
+    detail: { reference, name: sent.name, email: sent.email, phone: sent.phone, postalCode: sent.postalCode },
   }));
   form.hidden = true;
   form.reset();
+  document.getElementById('summary').replaceChildren();
+  fileList.replaceChildren();
+  markServices();
   uploads = [];
   draft = null;
   document.querySelector('.progress').hidden = true;
@@ -393,30 +425,27 @@ next.addEventListener('click', () => {
   if (!validate(current)) return;
   show(editing ? panels.length : current + 1);
 });
-back.addEventListener('click', () => show(visitOnly && current === 4 ? 1 : current - 1));
+// The second half of a double click on "Angaben prüfen" may land here; the summary has to be seen first.
+submit.addEventListener('click', (e) => { if (e.detail > 1) e.preventDefault(); });
+back.addEventListener('click', () => show(current - 1));
 form.addEventListener('submit', (e) => { e.preventDefault(); send(); });
 form.addEventListener('keydown', (e) => {
   // Enter advances like "Weiter" instead of submitting an unfinished form.
   if (e.key !== 'Enter' || !e.target.matches('input:not([type="file"])')) return;
-  if (current < panels.length) {
-    e.preventDefault();
-    next.click();
-  } else if (e.target.matches('[type="checkbox"], [type="radio"]')) {
-    e.preventDefault();
-  }
+  e.preventDefault();
+  if (current < panels.length) next.click();
 });
 form.addEventListener('input', (e) => {
   if (e.target.name && e.target.getAttribute('aria-invalid')) setError(e.target.name, '');
 });
 form.addEventListener('change', (e) => {
-  if (e.target.name === 'services') setError('services', '');
+  if (e.target.name === 'services') {
+    setError('services', '');
+    markServices();
+    form.querySelector('.fresh')?.classList.remove('fresh');
+    e.target.closest('.tile').classList.add('fresh');
+  }
   if (e.target.name === 'customerType') form.querySelector('[data-business]').hidden = e.target.value !== 'business';
-  if (e.target.name === 'siteVisit' && current === panels.length) renderSummary();
-});
-visitLink?.addEventListener('click', () => {
-  document.getElementById('f-siteVisit').checked = true;
-  visitOnly = true;
-  show(4);
 });
 
 fileInput.addEventListener('change', () => { addFiles([...fileInput.files]); fileInput.value = ''; });
@@ -425,12 +454,17 @@ for (const type of ['dragenter', 'dragover']) dropzone.addEventListener(type, (e
 for (const type of ['dragleave', 'drop']) dropzone.addEventListener(type, (e) => { e.preventDefault(); dropzone.classList.remove('over'); });
 dropzone.addEventListener('drop', (e) => addFiles([...e.dataTransfer.files]));
 
+// The list of services further down shows what is already chosen in the wizard.
+function markServices() {
+  const chosen = chosenServices();
+  for (const link of document.querySelectorAll('[data-service]')) link.querySelector('.picked').hidden = !chosen.includes(link.dataset.service);
+}
 for (const link of document.querySelectorAll('[data-service]')) {
   link.addEventListener('click', () => {
     const box = form.querySelector(`[name="services"][value="${link.dataset.service}"]`);
-    if (!box || form.hidden) return;
+    if (!box || form.hidden || sending) return;
     box.checked = true;
-    visitOnly = false;
+    markServices();
     setError('services', '');
     show(1, false);
   });
@@ -441,21 +475,23 @@ window.addEventListener('beforeunload', (e) => {
 });
 
 // M2: the browser may restore a choice without firing "change".
-const syncBusiness = () => { form.querySelector('[data-business]').hidden = value('customerType') !== 'business'; };
+const syncBusiness = () => { markServices(); form.querySelector('[data-business]').hidden = value('customerType') !== 'business'; };
 window.addEventListener('pageshow', syncBusiness);
 syncBusiness();
 
 // Browser back and forward move between steps.
-history.replaceState({ step: 1, visitOnly, editing }, '');
+history.replaceState({ step: 1, editing }, '');
 window.addEventListener('popstate', (e) => {
-  if (form.hidden || !e.state?.step) return;
+  if (form.hidden || sending || !e.state?.step) return;
   // Opening or closing the appointment dialog leaves the wizard where it is.
-  if (e.state.step === current && e.state.visitOnly === visitOnly && e.state.editing === editing) return;
-  ({ visitOnly, editing } = e.state);
-  show(e.state.step, true, false);
+  if (e.state.step === current && e.state.editing === editing) return;
+  editing = e.state.editing;
+  // After a reload the fields are empty: do not skip what is still missing.
+  const missing = Object.keys(rules).map(Number).find((s) => s < e.state.step && Object.values(rules[s]).some((check) => check()));
+  show(missing ?? e.state.step, true, false);
 });
 // An in-page link adds a history entry without state; give it the current step.
-window.addEventListener('hashchange', () => { if (!history.state) history.replaceState({ step: current, visitOnly, editing }, ''); });
+window.addEventListener('hashchange', () => { if (!history.state) history.replaceState({ step: current, editing }, ''); });
 
 document.querySelector('[data-again]').addEventListener('click', () => location.reload());
 // Buttons stay disabled until this script runs, so a broken load cannot post the form.
