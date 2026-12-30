@@ -1,8 +1,9 @@
-// Static preview: no server. Requests are answered here and nothing leaves the browser.
+// Static hosting has no server. Say so when someone sends or uploads; nothing leaves the browser.
 const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+const offline = (message) => ({ error: { code: 'offline', message } });
 window.fetch = async (url) => {
-  if (String(url).includes('/drafts')) return reply({ draftId: 'preview', token: 'preview' }, 201);
-  if (String(url).includes('/inquiries')) return reply({ reference: 'VORSCHAU – nicht gesendet' }, 201);
+  if (String(url).includes('/drafts')) return reply({ draftId: 'static', token: 'static' }, 201);
+  if (String(url).includes('/inquiries')) return reply(offline('Der Online-Versand ist noch nicht freigeschaltet. Ihre Anfrage wurde nicht gesendet.'), 503);
   return reply({ available: false });
 };
 window.XMLHttpRequest = class {
@@ -12,11 +13,10 @@ window.XMLHttpRequest = class {
   abort() { clearTimeout(this.timer); this.onabort?.(); }
   send() {
     this.timer = setTimeout(() => {
-      this.upload.onload?.();
-      this.status = 201;
-      this.responseText = JSON.stringify({ id: String(Math.random()).slice(2) });
+      this.status = 503;
+      this.responseText = JSON.stringify(offline('Der Upload ist noch nicht freigeschaltet. Sie können ohne Dateien fortfahren.'));
       this.onload?.();
-    }, 500);
+    }, 300);
   }
 };
 for (const method of ['pushState', 'replaceState']) {
@@ -27,10 +27,10 @@ document.addEventListener('click', (e) => {
   const link = e.target.closest?.('a[href^="/"], a[href^="./"]');
   if (!link) return;
   e.preventDefault();
-  alertBar('Unterseiten (Impressum, Datenschutz …) sind in dieser Vorschau nicht enthalten.');
+  note('Diese Seite ist noch nicht verfügbar.');
 });
-function alertBar(text) {
-  const bar = Object.assign(document.createElement('p'), { textContent: text, className: 'preview-note' });
+function note(text) {
+  const bar = Object.assign(document.createElement('p'), { textContent: text, className: 'page-note' });
   document.body.append(bar);
   setTimeout(() => bar.remove(), 3500);
 }
