@@ -16,21 +16,25 @@
 <link rel="icon" href="favicon.svg?v=NUNgkvBv" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=k4dwc7I2">
-<script src="js/preview.js"></script><script type="module" src="js/site.js?v=vxTXGR_U"></script>
-<script type="module" src="js/wizard.js?v=vyaKo77c"></script><script type="module" src="js/compare.js?v=8-3HTDRJ"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HousePainter","name":"THEMALER"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist meine Anfrage verbindlich?","acceptedAnswer":{"@type":"Answer","text":"Nein. Mit der Anfrage gehen Sie keine Verpflichtung ein. Ein Vertrag entsteht erst, wenn Sie ein konkretes Angebot annehmen."}},{"@type":"Question","name":"Was kostet die Anfrage?","acceptedAnswer":{"@type":"Answer","text":"Das Absenden der Anfrage kostet nichts. Sollte für eine ausführliche Kalkulation oder Besichtigung eine Vergütung anfallen, sagen wir Ihnen das vorher; ohne Ihre ausdrückliche Zustimmung entstehen keine Kosten."}},{"@type":"Question","name":"Warum sehe ich nicht sofort einen Preis?","acceptedAnswer":{"@type":"Answer","text":"Untergrund, Zugänglichkeit und Ausführung bestimmen den Aufwand. Eine Zahl zeigen wir nur, wenn sie auf geprüften Kalkulationswerten beruht – und auch dann ausdrücklich als unverbindliche Schätzung."}},{"@type":"Question","name":"Muss ich Fotos hochladen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Fotos helfen uns aber, den Aufwand besser einzuschätzen und gezielter nachzufragen."}},{"@type":"Question","name":"Kann jemand vorbeikommen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Setzen Sie im Formular das Häkchen „Vor-Ort-Besichtigung“ oder wählen Sie „Direkt Termin anfragen“."}},{"@type":"Question","name":"Was passiert mit meinen Daten?","acceptedAnswer":{"@type":"Answer","text":"Wir verwenden sie zur Bearbeitung Ihrer Anfrage. Die Website kommt ohne Cookies und Tracking aus. Einzelheiten stehen in den Datenschutzhinweisen."}}]}]}</script>
+<link rel="stylesheet" href="css/site.css?v=lwE3D7iO">
+<script src="js/preview.js?v=2"></script>
+<script type="module" src="js/site.js?v=tp_EPCcg"></script>
+<script type="module" src="js/wizard.js?v=7XtRUL27"></script><script type="module" src="js/appointment.js?v=0tnYzY5V"></script><script type="module" src="js/compare.js?v=8-3HTDRJ"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HousePainter","name":"THEMALER"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist meine Anfrage verbindlich?","acceptedAnswer":{"@type":"Answer","text":"Nein. Mit der Anfrage gehen Sie keine Verpflichtung ein. Ein Vertrag entsteht erst, wenn Sie ein konkretes Angebot annehmen."}},{"@type":"Question","name":"Was kostet die Anfrage?","acceptedAnswer":{"@type":"Answer","text":"Das Absenden der Anfrage kostet nichts. Sollte für eine ausführliche Kalkulation oder Besichtigung eine Vergütung anfallen, sagen wir Ihnen das vorher; ohne Ihre ausdrückliche Zustimmung entstehen keine Kosten."}},{"@type":"Question","name":"Warum sehe ich nicht sofort einen Preis?","acceptedAnswer":{"@type":"Answer","text":"Untergrund, Zugänglichkeit und Ausführung bestimmen den Aufwand. Eine Zahl zeigen wir nur, wenn sie auf geprüften Kalkulationswerten beruht – und auch dann ausdrücklich als unverbindliche Schätzung."}},{"@type":"Question","name":"Muss ich Fotos hochladen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Fotos helfen uns aber, den Aufwand besser einzuschätzen und gezielter nachzufragen."}},{"@type":"Question","name":"Kann jemand vorbeikommen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Setzen Sie im Formular das Häkchen „Vor-Ort-Besichtigung“ oder nennen Sie uns über „Termin vereinbaren“ Ihren Wunschtermin. Fest ist er, sobald wir ihn bestätigt haben."}},{"@type":"Question","name":"Was passiert mit meinen Daten?","acceptedAnswer":{"@type":"Answer","text":"Wir verwenden sie zur Bearbeitung Ihrer Anfrage. Die Website kommt ohne Cookies und Tracking aus. Einzelheiten stehen in den Datenschutzhinweisen."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="header">
-  <a class="brand" href="#" aria-label="THEMALER – Startseite"><img class="logo" src="logo.svg?v=xXftb3eq" width="436" height="100" alt="THEMALER"></a>
+  <a class="brand" href="/" aria-label="THEMALER – Startseite"><img class="logo" src="logo.svg?v=xXftb3eq" width="436" height="100" alt="THEMALER"></a>
   <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#projekte">Projekte</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#faq">FAQ</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
-  
+  <div class="header-icons">
+    <a class="icon-button" href="#termin" data-appointment aria-haspopup="dialog" aria-label="Termin vereinbaren" title="Termin vereinbaren"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg></a>
+    
+  </div>
   <a class="button button-ink header-cta" href="#anfrage">Projekt anfragen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
   <details class="menu">
     <summary aria-label="Menü"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18"/></svg></summary>
-    <nav aria-label="Mobile Navigation"><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#projekte">Projekte</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#faq">FAQ</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#anfrage">Projekt anfragen</a></li></ul></nav>
+    <nav aria-label="Mobile Navigation"><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#projekte">Projekte</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#faq">FAQ</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#anfrage">Projekt anfragen</a></li><li><a href="#termin" data-appointment>Termin vereinbaren</a></li></ul></nav>
   </details>
 </header>
 <main id="inhalt" tabindex="-1">
@@ -40,14 +44,15 @@
   <div class="hero-copy">
     <p class="eyebrow eyebrow-rule">Ihr moderner Malerbetrieb</p>
     <h1 id="hero-title">Räume <br>neu gedacht.</h1>
-    <p class="lead">Malerarbeiten mit Anspruch.<br>Klar geplant. Sauber umgesetzt.</p>
-    <ul class="checks"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg> In wenigen Schritten zur Anfrage</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg> Unverbindlich und ohne Registrierung</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg> Auf Wunsch mit Vor-Ort-Beratung</li></ul>
+    <ul class="points"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>Malerarbeiten mit Anspruch</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>Klar geplant</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>Sauber umgesetzt</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>Unverbindlich</li></ul>
   </div>
   <div class="hero-media">
     <picture>
-      <source media="(max-width: 760px)" type="image/webp" srcset="img/hero-mobile-480.webp?v=jqgg76LJ 480w, img/hero-mobile-800.webp?v=XcK7HSvp 800w, img/hero-mobile-1200.webp?v=FnVjn769 1200w" sizes="100vw">
-      <source type="image/webp" srcset="img/hero-960.webp?v=t8UXI3iW 960w, img/hero-1672.webp?v=ixLJxxAB 1672w" sizes="(min-width: 1100px) 70vw, 100vw">
-      <img src="img/hero-960.webp?v=t8UXI3iW" width="1672" height="941" alt="Maler streicht mit einer Teleskoprolle eine Wand dunkelgrau; davor Airless-Spritzgerät, Farbeimer, Stehleiter und abgedeckte Möbel" fetchpriority="high">
+      
+      <source media="(max-width: 760px)" type="image/webp" srcset="img/hero-mobile-480.webp?v=3oPL7Gn5 480w, img/hero-mobile-800.webp?v=_p4DhMqV 800w, img/hero-mobile-1200.webp?v=dm51OQTC 1200w" sizes="100vw">
+      
+      <source type="image/webp" srcset="img/hero-960.webp?v=yin5ckzJ 960w, img/hero-1670.webp?v=VuM3_0JE 1670w" sizes="(min-width: 1100px) 70vw, 100vw">
+      <img src="img/hero-960.webp?v=yin5ckzJ" width="1670" height="940" alt="Maler streicht in einem Altbauzimmer mit Stuckdecke eine Wand mit der Teleskoprolle; daneben Holzleiter, Farbeimer und abgedeckte Möbel" fetchpriority="high">
     </picture>
     <p class="image-label">Symbolbild</p>
   </div>
@@ -60,12 +65,12 @@
   <form id="wizard" method="post" action="/" novalidate data-max-files="10" data-max-file="10485760" data-max-total="41943040">
     
 <section class="step" data-step="1" aria-labelledby="s-1">
-  <h3 id="s-1" tabindex="-1">Welche Leistung benötigen Sie?</h3>
+  <h3 id="s-1" tabindex="-1">Welche Leistungen?</h3>
   
+      <p class="hint">Mehrfachauswahl</p>
       <div class="tiles" data-group="services" role="group" aria-labelledby="s-1" aria-describedby="e-services">
         <label class="tile"><input type="checkbox" name="services" value="interior"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="14" height="6" rx="1.5"/><path d="M17 6h3v6h-8v3"/><rect x="10.5" y="15" width="3" height="7" rx="1"/></svg><b>Innenanstrich</b></span></label><label class="tile"><input type="checkbox" name="services" value="facade"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11 12 3.5 21 11"/><path d="M5.5 9.5V21h13V9.5"/></svg><b>Fassadenarbeiten</b></span></label><label class="tile"><input type="checkbox" name="services" value="wallpaper"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12v18H6z"/><path d="M10 3v18M14 3v18"/></svg><b>Tapezierarbeiten</b></span></label><label class="tile"><input type="checkbox" name="services" value="lacquer"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3l7 7-8 4-3-3z"/><path d="M10 11l-6 7a2 2 0 0 0 3 3l6-7"/></svg><b>Lackierarbeiten</b></span></label><label class="tile"><input type="checkbox" name="services" value="coating"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/></svg><b>Boden &amp; Oberflächen</b></span></label><label class="tile"><input type="checkbox" name="services" value="other"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M2 10h20M9 4l-1 6 4 11 4-11-1-6"/></svg><b>Individuelle Leistung</b></span></label>
       </div>
-      <p class="hint">Mehrfachauswahl möglich.</p>
       <p class="error" id="e-services" hidden></p>
 </section>
 
@@ -232,24 +237,25 @@
     <p class="error form-error" id="form-error" role="alert" hidden></p>
     <div class="actions">
       <button type="button" class="button button-ghost" data-back hidden>Zurück</button>
-      <button type="button" class="button button-copper" data-next disabled>Weiter <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      <button type="button" class="button button-copper" data-next disabled>Projekt planen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
       <button type="submit" class="button button-copper" data-submit hidden disabled>Unverbindlich anfragen</button>
     </div>
     
     <div class="visit">
-      <label><input type="checkbox" name="siteVisit" id="f-siteVisit"> <span>Persönliche Vor-Ort-Besichtigung gewünscht</span></label>
-      <button type="button" class="link" data-visit>Direkt Termin anfragen</button>
+      <label><input type="checkbox" name="siteVisit" id="f-siteVisit"> <span>Mit Vor-Ort-Besichtigung</span></label>
+      <button type="button" class="link" data-visit aria-label="Nur Besichtigung anfragen">Nur Besichtigung</button>
     </div>
+    <div class="direct" data-direct hidden><p>Lieber persönlich klären?</p><a class="text-action" href="#termin" data-appointment aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg><span>Termin vereinbaren</span></a></div>
   </form>
   <div class="done" id="done" hidden>
     <h3 tabindex="-1">Vielen Dank, Ihre Anfrage ist eingegangen.</h3>
     <p>Ihre Vorgangsnummer: <strong id="reference"></strong></p>
     <p>Bitte notieren Sie sich diese Nummer. Wir prüfen Ihre Angaben und melden uns bei Ihnen.</p>
+    <div class="direct"><p>Gleich einen Wunschtermin nennen?</p><a class="text-action" href="#termin" data-appointment aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg><span>Termin vereinbaren</span></a></div>
     <button type="button" class="button button-ghost" data-again>Weitere Anfrage stellen</button>
   </div>
   <ul class="assurances">
     <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Ohne Registrierung</li>
-    <li>Unverbindlich</li>
     <li>Persönlich geprüft</li>
   </ul>
 </div>
@@ -275,12 +281,14 @@
 <section class="compare-section" aria-labelledby="h-compare">
   <div class="compare" data-compare>
     <picture>
-    <source type="image/webp" srcset="img/after-354.webp?v=5ywRVtvI 354w, img/after-708.webp?v=OABac-q9 708w" sizes="(max-width: 900px) 100vw, 66vw">
-    <img src="img/after-354.webp?v=5ywRVtvI" width="708" height="428" alt="Nachher: Raum mit glatter, frisch gestrichener Wand" loading="lazy" decoding="async">
+    
+    <source type="image/webp" srcset="img/after-480.webp?v=L6AHaUY4 480w, img/after-960.webp?v=rmWl89Uq 960w, img/after-1670.webp?v=UNBXqnDM 1670w" sizes="(max-width: 1020px) 134vw, 58vw">
+    <img src="img/after-480.webp?v=L6AHaUY4" width="1670" height="940" alt="Nachher: derselbe Raum mit glatten, hell gestrichenen Wänden und Decke" loading="lazy" decoding="async">
   </picture>
     <div class="compare-before"><picture>
-    <source type="image/webp" srcset="img/before-354.webp?v=6zx_97NH 354w, img/before-708.webp?v=IGaLlBJX 708w" sizes="(max-width: 900px) 100vw, 66vw">
-    <img src="img/before-354.webp?v=6zx_97NH" width="708" height="428" alt="Vorher: Raum mit schadhaftem, fleckigem Putz" loading="lazy" decoding="async">
+    
+    <source type="image/webp" srcset="img/before-480.webp?v=HvYHs-lg 480w, img/before-960.webp?v=cGCY3tM6 960w, img/before-1670.webp?v=osdx0PLh 1670w" sizes="(max-width: 1020px) 134vw, 58vw">
+    <img src="img/before-480.webp?v=HvYHs-lg" width="1670" height="940" alt="Vorher: leerer Raum mit abgeplatzter Farbe, Riss in der Wand und fleckiger Decke" loading="lazy" decoding="async">
   </picture></div>
     <span class="tag tag-before" aria-hidden="true">Vorher</span>
     <span class="tag tag-after" aria-hidden="true">Nachher</span>
@@ -290,7 +298,7 @@
   <div class="compare-copy">
     <h2 id="h-compare">Der Unterschied liegt im Untergrund.</h2>
     <p>Ziehen Sie den Regler: links der schadhafte Ausgangszustand, rechts die fertige Fläche.</p>
-    <p class="hint">Symbolbilder zweier ähnlicher Räume – nicht derselbe Raum und kein Kundenprojekt.</p>
+    <p class="hint">Symbolbilder, kein Kundenprojekt.</p>
     <a class="button button-ghost" href="#projekte">Weitere Beispiele ansehen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
   </div>
 </section>
@@ -303,6 +311,7 @@
   <ul>
     <li><figure>
       <picture>
+    
     <source type="image/webp" srcset="img/ref-facade-307.webp?v=c5E6oHBb 307w" sizes="(max-width: 760px) 75vw, 22vw">
     <img src="img/ref-facade-307.webp?v=c5E6oHBb" width="307" height="215" alt="Fassadenanstrich (Visualisierung)" loading="lazy" decoding="async">
   </picture>
@@ -310,6 +319,7 @@
     </figure></li>
     <li><figure>
       <picture>
+    
     <source type="image/webp" srcset="img/ref-light-253.webp?v=5nx47hDr 253w" sizes="(max-width: 760px) 75vw, 22vw">
     <img src="img/ref-light-253.webp?v=5nx47hDr" width="253" height="177" alt="Strukturputz mit Lichtkante (Visualisierung)" loading="lazy" decoding="async">
   </picture>
@@ -317,6 +327,7 @@
     </figure></li>
     <li><figure>
       <picture>
+    
     <source type="image/webp" srcset="img/ref-surface-253.webp?v=ShTsxmLP 253w" sizes="(max-width: 760px) 75vw, 22vw">
     <img src="img/ref-surface-253.webp?v=ShTsxmLP" width="253" height="177" alt="Betonoptik (Visualisierung)" loading="lazy" decoding="async">
   </picture>
@@ -324,6 +335,7 @@
     </figure></li>
     <li><figure>
       <picture>
+    
     <source type="image/webp" srcset="img/ref-detail-253.webp?v=DvbAcoyG 253w" sizes="(max-width: 760px) 75vw, 22vw">
     <img src="img/ref-detail-253.webp?v=DvbAcoyG" width="253" height="177" alt="Glätten und Schleifen (Visualisierung)" loading="lazy" decoding="async">
   </picture>
@@ -340,10 +352,11 @@
 
 <section class="faq" id="faq" aria-labelledby="h-faq">
   <h2 id="h-faq">Häufige<br>Fragen.</h2>
-  <div><details><summary>Ist meine Anfrage verbindlich?</summary><p>Nein. Mit der Anfrage gehen Sie keine Verpflichtung ein. Ein Vertrag entsteht erst, wenn Sie ein konkretes Angebot annehmen.</p></details><details><summary>Was kostet die Anfrage?</summary><p>Das Absenden der Anfrage kostet nichts. Sollte für eine ausführliche Kalkulation oder Besichtigung eine Vergütung anfallen, sagen wir Ihnen das vorher; ohne Ihre ausdrückliche Zustimmung entstehen keine Kosten.</p></details><details><summary>Warum sehe ich nicht sofort einen Preis?</summary><p>Untergrund, Zugänglichkeit und Ausführung bestimmen den Aufwand. Eine Zahl zeigen wir nur, wenn sie auf geprüften Kalkulationswerten beruht – und auch dann ausdrücklich als unverbindliche Schätzung.</p></details><details><summary>Muss ich Fotos hochladen?</summary><p>Nein. Fotos helfen uns aber, den Aufwand besser einzuschätzen und gezielter nachzufragen.</p></details><details><summary>Kann jemand vorbeikommen?</summary><p>Ja. Setzen Sie im Formular das Häkchen „Vor-Ort-Besichtigung“ oder wählen Sie „Direkt Termin anfragen“.</p></details><details><summary>Was passiert mit meinen Daten?</summary><p>Wir verwenden sie zur Bearbeitung Ihrer Anfrage. Die Website kommt ohne Cookies und Tracking aus. Einzelheiten stehen in den Datenschutzhinweisen.</p></details></div>
+  <div><details><summary>Ist meine Anfrage verbindlich?</summary><p>Nein. Mit der Anfrage gehen Sie keine Verpflichtung ein. Ein Vertrag entsteht erst, wenn Sie ein konkretes Angebot annehmen.</p></details><details><summary>Was kostet die Anfrage?</summary><p>Das Absenden der Anfrage kostet nichts. Sollte für eine ausführliche Kalkulation oder Besichtigung eine Vergütung anfallen, sagen wir Ihnen das vorher; ohne Ihre ausdrückliche Zustimmung entstehen keine Kosten.</p></details><details><summary>Warum sehe ich nicht sofort einen Preis?</summary><p>Untergrund, Zugänglichkeit und Ausführung bestimmen den Aufwand. Eine Zahl zeigen wir nur, wenn sie auf geprüften Kalkulationswerten beruht – und auch dann ausdrücklich als unverbindliche Schätzung.</p></details><details><summary>Muss ich Fotos hochladen?</summary><p>Nein. Fotos helfen uns aber, den Aufwand besser einzuschätzen und gezielter nachzufragen.</p></details><details><summary>Kann jemand vorbeikommen?</summary><p>Ja. Setzen Sie im Formular das Häkchen „Vor-Ort-Besichtigung“ oder nennen Sie uns über „Termin vereinbaren“ Ihren Wunschtermin. Fest ist er, sobald wir ihn bestätigt haben.</p></details><details><summary>Was passiert mit meinen Daten?</summary><p>Wir verwenden sie zur Bearbeitung Ihrer Anfrage. Die Website kommt ohne Cookies und Tracking aus. Einzelheiten stehen in den Datenschutzhinweisen.</p></details></div>
 </section>
 
 <section class="cta" id="kontakt" aria-labelledby="h-cta">
+  <span id="termin"></span>
   <h2 id="h-cta">Starten Sie jetzt Ihr Projekt.</h2>
   <div>
     <p>Beschreiben Sie Ihr Vorhaben online – unverbindlich und ohne Registrierung.</p>
@@ -352,13 +365,98 @@
       
     </p>
   </div>
-  <a class="button button-copper" href="#anfrage">Anfrage starten <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  <a class="button button-copper" href="#anfrage">Projekt anfragen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
 </section>
-<a class="sticky-cta button button-copper" href="#anfrage" data-sticky hidden>Projekt anfragen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+
+<dialog class="appointment" id="appointment" aria-labelledby="t-title">
+  <div class="appointment-head">
+    <div><p class="eyebrow">Unverbindliche Terminanfrage</p><h2 id="t-title" tabindex="-1">Termin vereinbaren</h2></div>
+    <button type="button" class="icon-button" data-close aria-label="Schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <form novalidate>
+    <div data-view="when">
+      <fieldset class="segmented">
+        <legend>Terminart</legend>
+        <label><input type="radio" name="type" value="site_visit" checked><span>Vor-Ort-Besichtigung</span></label><label><input type="radio" name="type" value="phone_call"><span>Telefonische Beratung</span></label>
+      </fieldset>
+      <p class="error" id="te-type" hidden></p>
+      <div class="when">
+        <div class="calendar">
+          <div class="calendar-head">
+            <button type="button" class="icon-button" data-month="-1" aria-label="Vorheriger Monat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+            <p id="t-month" aria-live="polite"></p>
+            <button type="button" class="icon-button" data-month="1" aria-label="Nächster Monat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+          <table role="grid" aria-labelledby="t-month">
+            <thead><tr><th scope="col" abbr="Montag">Mo</th><th scope="col" abbr="Dienstag">Di</th><th scope="col" abbr="Mittwoch">Mi</th><th scope="col" abbr="Donnerstag">Do</th><th scope="col" abbr="Freitag">Fr</th><th scope="col" abbr="Samstag">Sa</th><th scope="col" abbr="Sonntag">So</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="notice" id="t-load" role="status" hidden></p>
+          <button type="button" class="button button-ghost" data-retry hidden>Erneut laden</button>
+          <p class="error" id="te-date" hidden></p>
+        </div>
+        <div class="windows">
+          <fieldset class="segmented" id="t-windows" hidden><legend></legend></fieldset>
+          <p class="hint" id="t-pick">Wählen Sie zuerst einen Tag, dann Ihr Zeitfenster.</p>
+          <p class="error" id="te-window" hidden></p>
+          <p class="hint">Das ist Ihr Wunschtermin, noch keine feste Buchung. Verbindlich wird er erst, wenn wir ihn persönlich bestätigen.</p>
+        </div>
+      </div>
+    </div>
+    <div data-view="who" hidden>
+      <p class="chosen"><span id="t-chosen"></span> <button type="button" class="link" data-change>Ändern</button></p>
+      
+<div class="field">
+  <label for="t-name">Name</label>
+  <input id="t-name" name="name" aria-describedby="te-name" autocomplete="name" maxlength="100" required>
+  <p class="error" id="te-name" hidden></p>
+</div>
+      
+<div class="field">
+  <label for="t-email">E-Mail</label>
+  <input id="t-email" name="email" aria-describedby="te-email" type="email" autocomplete="email" maxlength="254" required>
+  <p class="error" id="te-email" hidden></p>
+</div>
+      <div class="row">
+        
+<div class="field">
+  <label for="t-phone">Telefon</label>
+  <input id="t-phone" name="phone" aria-describedby="te-phone" type="tel" autocomplete="tel" maxlength="30" required>
+  <p class="error" id="te-phone" hidden></p>
+</div>
+        <div data-place>
+<div class="field">
+  <label for="t-postalCode">PLZ des Objekts</label>
+  <input id="t-postalCode" name="postalCode" aria-describedby="te-postalCode" inputmode="numeric" autocomplete="postal-code" maxlength="5">
+  <p class="error" id="te-postalCode" hidden></p>
+</div></div>
+      </div>
+      <div class="trap" aria-hidden="true"><label>Feld leer lassen<input name="hp_field" tabindex="-1" autocomplete="off"></label></div>
+      <p class="hint">Wir verwenden Ihre Angaben nur, um den Termin abzustimmen. <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzhinweise</a></p>
+    </div>
+    <p class="error form-error" id="t-error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" class="button button-ghost" data-return hidden>Zurück</button>
+      <button type="button" class="button button-copper" data-continue>Weiter <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      <button type="submit" class="button button-copper" hidden>Terminanfrage senden</button>
+    </div>
+  </form>
+  <div class="done" data-done hidden>
+    <h3 tabindex="-1">Ihre Terminanfrage ist eingegangen.</h3>
+    <p><strong id="t-result"></strong></p>
+    <p>Der Termin ist <strong>noch nicht bestätigt</strong>. Wir prüfen Ihren Wunsch und melden uns bei Ihnen.</p>
+    <p>Ihre Vorgangsnummer: <strong id="t-reference"></strong></p>
+    <button type="button" class="button button-ghost" data-close>Schließen</button>
+  </div>
+</dialog>
 </main>
 <footer class="footer">
-  <a class="brand" href="#" aria-label="THEMALER – Startseite"><img class="logo" src="logo.svg?v=xXftb3eq" width="436" height="100" alt="THEMALER"></a>
+  <a class="brand" href="/" aria-label="THEMALER – Startseite"><img class="logo" src="logo.svg?v=xXftb3eq" width="436" height="100" alt="THEMALER"></a>
   <nav aria-label="Fußzeile"><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#projekte">Projekte</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#faq">FAQ</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
+  <nav aria-label="Direkter Kontakt"><ul>
+    <li><a href="#termin" data-appointment>Termin vereinbaren</a></li>
+    
+  </ul></nav>
   <nav aria-label="Rechtliches"><ul>
     <li><a href="/impressum">Impressum</a></li>
     <li><a href="/datenschutz">Datenschutz</a></li>

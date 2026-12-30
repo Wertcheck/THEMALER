@@ -5,6 +5,7 @@ const progress = [...document.querySelectorAll('.progress li')];
 const back = form.querySelector('[data-back]');
 const next = form.querySelector('[data-next]');
 const submit = form.querySelector('[data-submit]');
+const visitLink = form.querySelector('[data-visit]');
 const formError = document.getElementById('form-error');
 const fileInput = document.getElementById('f-files');
 const fileList = document.getElementById('files');
@@ -23,6 +24,8 @@ let draft = null; // { draftId, token }
 let draftPromise = null;
 let uploads = []; // { id, name, bytes, state: 'uploading' | 'done' }
 let sending = false;
+// The one button that moves the wizard on; it names where it leads.
+const nextLabels = ['Projekt planen', 'Weiter zu Fotos', 'Weiter zum Ort', 'Weiter zum Kontakt', 'Angaben prüfen', ''];
 let visitOnly = false;
 let editing = false; // true after "Ändern" in the summary
 // The server accepts few parallel uploads per visitor, so the rest waits its turn.
@@ -106,8 +109,10 @@ function show(step, focus = true, record = focus) {
   });
   back.hidden = step === 1;
   next.hidden = step === panels.length;
-  next.firstChild.textContent = editing ? 'Zur Zusammenfassung ' : 'Weiter ';
+  next.firstChild.textContent = `${editing ? 'Zur Zusammenfassung' : nextLabels[step - 1]} `;
   submit.hidden = step !== panels.length;
+  if (visitLink) visitLink.hidden = step > 3;
+  form.querySelector('[data-direct]').hidden = step < 5;
   formError.hidden = true;
   if (step === panels.length) renderSummary();
   if (focus) {
@@ -370,6 +375,10 @@ async function send() {
 
 function finished(reference) {
   document.getElementById('reference').textContent = reference;
+  // Lets the appointment dialog continue without asking again.
+  document.dispatchEvent(new CustomEvent('inquiry-sent', {
+    detail: { reference, name: value('name'), email: value('email'), phone: value('phone'), postalCode: value('postalCode') },
+  }));
   form.hidden = true;
   form.reset();
   uploads = [];
@@ -404,7 +413,7 @@ form.addEventListener('change', (e) => {
   if (e.target.name === 'customerType') form.querySelector('[data-business]').hidden = e.target.value !== 'business';
   if (e.target.name === 'siteVisit' && current === panels.length) renderSummary();
 });
-form.querySelector('[data-visit]')?.addEventListener('click', () => {
+visitLink?.addEventListener('click', () => {
   document.getElementById('f-siteVisit').checked = true;
   visitOnly = true;
   show(4);
@@ -440,6 +449,8 @@ syncBusiness();
 history.replaceState({ step: 1, visitOnly, editing }, '');
 window.addEventListener('popstate', (e) => {
   if (form.hidden || !e.state?.step) return;
+  // Opening or closing the appointment dialog leaves the wizard where it is.
+  if (e.state.step === current && e.state.visitOnly === visitOnly && e.state.editing === editing) return;
   ({ visitOnly, editing } = e.state);
   show(e.state.step, true, false);
 });

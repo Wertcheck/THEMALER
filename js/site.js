@@ -6,16 +6,14 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus(); }
 });
 
-// Phone: offer a way back to the wizard once it has scrolled out of view.
-const sticky = document.querySelector('[data-sticky]');
-const wizard = document.getElementById('anfrage');
-if (sticky && wizard) {
-  const contact = document.getElementById('kontakt');
-  const seen = new Map();
-  const observer = new IntersectionObserver((entries) => {
-    for (const e of entries) seen.set(e.target, e.isIntersecting);
-    sticky.hidden = [...seen.values()].some(Boolean) || wizard.getBoundingClientRect().bottom > 0;
-  });
-  observer.observe(wizard);
-  observer.observe(contact);
-}
+// The wizard is often already in view, so a jump alone would look like nothing happened.
+document.addEventListener('click', (e) => {
+  const card = document.getElementById('anfrage');
+  if (!card || !e.target.closest('a[href$="#anfrage"]:not([data-service])')) return;
+  card.classList.remove('attention');
+  // After the jump itself, which would take the focus away again.
+  requestAnimationFrame(() => setTimeout(() => {
+    card.querySelector('.step:not([hidden]) h3, .done:not([hidden]) h3')?.focus({ preventScroll: true });
+    card.classList.add('attention');
+  }));
+});
