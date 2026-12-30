@@ -85,7 +85,7 @@ main:focus { outline: none; }
 /* Header */
 .header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1.5rem; min-height: 72px; padding: 0 var(--edge); background: var(--card); border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; flex: none; padding: 6px 0; }
-.brand .logo { width: 164px; }
+.brand .logo { width: 184px; }
 .nav { margin: 0 auto; }
 .nav ul { display: flex; gap: 2rem; }
 .nav a, .footer a { text-decoration: none; font-weight: 600; font-size: .92rem; }
@@ -305,7 +305,7 @@ main > section.process { display: grid; grid-template-columns: minmax(210px, 1fr
 #termin { position: absolute; }
 
 .footer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); gap: 40px var(--gutter); padding: 56px var(--edge) 32px; background: var(--card); }
-.footer .logo { width: 190px; }
+.footer .logo { width: 212px; }
 .footer .claim { margin: 2px 0 16px; font-size: .84rem; letter-spacing: .16em; text-transform: uppercase; }
 .footer-brand > p { max-width: 25rem; }
 .values { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 27rem; margin-top: 26px; }
@@ -402,7 +402,7 @@ html:has(.appointment[open]) { overflow: hidden; scrollbar-gutter: stable; backg
 /* Phone: its own composition, not a shrunk desktop */
 @media (max-width: 760px) {
   body { font-size: 16px; }
-  .brand .logo { width: clamp(118px, 38vw, 150px); }
+  .brand .logo { width: clamp(128px, 42vw, 168px); }
   .hero-copy { padding: 14px 20px 10px; }
   .hero-copy .eyebrow { margin-bottom: .4rem; }
   .hero h1 { font-size: clamp(2.6rem, 13.6vw, 4.6rem); margin-bottom: 8px; white-space: normal; }
@@ -479,13 +479,15 @@ html:has(.appointment[open]) { overflow: hidden; scrollbar-gutter: stable; backg
 }
 
 /* Short viewports (small phones, landscape, 200 % zoom): the form beats the picture. */
+@media (max-width: 370px) { .tile span { gap: 5px; padding: 3px 5px; font-size: .88rem; } }
 @media (max-width: 350px) {
   .hero-copy { padding-inline: 16px; }
   .footer-links .icon:last-child { display: none; }
   .points { gap: 1px 9px; font-size: .75rem; }
   .points .icon { width: 13px; height: 13px; }
   .wizard { padding-inline: 10px; }
-  .tile span { gap: 5px; padding: 3px 5px; font-size: .82rem; }
+  .tile span { gap: 5px; padding: 3px 5px; font-size: .77rem; }
+  .tile .icon { width: 17px; height: 17px; }
   .tile .icon { width: 19px; height: 19px; }
   .wizard .actions .button { padding-inline: .5rem; font-size: .94rem; letter-spacing: 0; }
 }
