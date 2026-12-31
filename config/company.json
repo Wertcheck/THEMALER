@@ -1,0 +1,30 @@
+{
+  "_hinweis": "Nur echte, bestätigte Angaben eintragen. null = noch offen; die Startseite lässt die Angabe weg, die Rechtsseiten markieren sie als fehlend, und der Server startet in Produktion nicht ohne Pflichtangaben.",
+  "legalName": null,
+  "legalForm": null,
+  "representative": null,
+  "street": null,
+  "postalCode": null,
+  "city": null,
+  "phone": null,
+  "email": null,
+  "vatId": null,
+  "registerCourt": null,
+  "registerNumber": null,
+  "chamberOfCrafts": null,
+  "craftsRegisterNumber": null,
+  "professionalTitle": null,
+  "disputeResolutionStatement": null,
+  "privacy": { "hosting": null, "processors": null, "backups": null },
+  "liabilityInsurance": null,
+  "serviceArea": null,
+  "socialLinks": [],
+  "claims": {
+    "freeEstimate": false,
+    "onSiteConsultation": true,
+    "masterBusiness": false
+  },
+  "legalTextsApproved": false,
+  "publicOrigin": null,
+  "inquiryRetentionDays": 180
+}

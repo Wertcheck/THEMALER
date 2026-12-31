@@ -1,0 +1,99 @@
+/* Motion. One idea: surfaces are painted from left to right, like a roller on a wall.
+   Everything lives inside this media query, so "reduce motion" simply shows the finished page.
+   motion.js only adds .unpainted (waiting below the fold) and .painting (running); without it nothing is hidden. */
+@property --pos { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* 1. The stroke: a mask with a rough roller edge, three times as wide as the element. */
+  @keyframes stroke { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+  [data-paint='stroke']:is(.unpainted, .painting) { mask: url('../img/stroke.svg') 0 0 / 300% 100% no-repeat; animation: stroke var(--slow) var(--ease) both; }
+  .references li:nth-child(even) .painting { animation-delay: .06s; }
+  .references li:nth-child(n + 4) .painting { animation-delay: .12s; }
+
+  /* 2. Process: the numbers are filled one after the other, a line leads on to the next. */
+  @keyframes fill-number { from { background-color: transparent; color: var(--ink); } }
+  @keyframes draw { from { scale: var(--from); } }
+  .process ol:is(.unpainted, .painting) li::before { animation: fill-number .2s ease-out calc(var(--i) * .15s) backwards; }
+  .process ol:is(.unpainted, .painting) li::after { animation: draw .2s ease-out calc(var(--i) * .15s + .08s) backwards; }
+
+  /* 3. Before/after: painted over once to show that the picture can be moved. */
+  @keyframes sweep { from { --pos: 97%; } }
+  .compare { transition: --pos .22s ease-out; }
+  .compare.dragging { transition: none; }
+  .compare:is(.unpainted, .painting) { animation: sweep 1s var(--ease) backwards; }
+  .compare-handle .icon { transition: scale .18s; }
+  .compare:active .compare-handle .icon { scale: 1.12; }
+
+  :is(.unpainted, .unpainted li)::before, :is(.unpainted, .unpainted li)::after, .unpainted { animation-play-state: paused !important; }
+
+  /* 4. Hero: the word is painted, the photo comes slightly closer while scrolling. */
+  @keyframes paint-word { from { mask-position: 200% 0; } }
+  .hero h1 em::before { animation: paint-word .9s var(--ease) .2s backwards; }
+  @supports (animation-timeline: scroll()) {
+    @keyframes closer { to { transform: scale(1.07); } }
+    .hero-media img { transform-origin: 60% 70%; animation: closer linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+  }
+
+  /* 5. Controls: quick and plain; only the larger rows of services are painted under the pointer. */
+  .button { transition: background-color var(--fast), color var(--fast), border-color var(--fast), scale .1s; }
+  .button:active:not(:disabled) { scale: .985; }
+  .nav a { background: linear-gradient(var(--bar), var(--bar)) 0 100% / 0 3px no-repeat; transition: background-size .28s var(--ease); }
+  .nav a:is(:hover, [aria-current]) { border-color: transparent; background-size: 100% 3px; }
+  .icon-button { transition: background-color var(--fast), scale .1s; }
+  .icon-button:active { scale: .92; }
+  .services a { background: linear-gradient(var(--cream), var(--cream)) 0 0 / 0 100% no-repeat; transition: background-size .36s var(--ease); }
+  .services .icon { transition: rotate .3s var(--ease), color .3s; }
+  .example { overflow: hidden; border-radius: 8px; }
+  .references img { transition: scale .6s var(--ease); }
+  .header-cta { transition: opacity .2s, visibility .2s, background-color var(--fast); }
+  /* Should motion.js not arrive, the button comes back by itself. */
+  @keyframes back { to { opacity: 1; visibility: visible; } }
+  .header-cta.resting:not(.watched) { animation: back 0s 5s forwards; }
+  @media (hover: hover) {
+    .services a:hover { background-color: transparent; background-size: 100% 100%; }
+    .services a:hover .icon { rotate: -8deg; }
+    .references li:hover img { scale: 1.045; }
+  }
+
+  /* 6. Wizard: forward comes from the right, back from the left; progress is painted along. */
+  @keyframes step-in { from { opacity: 0; translate: var(--from, 14px) 0; } }
+  .moved .step { animation: step-in .26s var(--ease); }
+  .moved[data-direction='back'] .step { --from: -14px; }
+  .progress li + li::before { transition: background-size .4s var(--ease); }
+  .num { transition: background-color .25s, border-color .25s, color .25s; }
+  @keyframes pop { from { scale: 0; } 60% { scale: 1.2; } }
+  .tile.fresh input:checked + span::after { animation: pop .24s ease-out; }
+  .tile:active span { scale: .98; }
+  .files li { animation: step-in .22s var(--ease); --from: 0; }
+  @keyframes turn { to { rotate: 1turn; } }
+  .button[aria-busy='true']::before { animation: turn .8s linear infinite; }
+  .done:not([hidden]) .done-mark path { stroke-dasharray: 24; animation: tick .5s var(--ease) .1s backwards; }
+  @keyframes tick { from { stroke-dashoffset: 24; } }
+
+  /* 7. Menu, calendar, notes */
+  @keyframes unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -40px 0); } }
+  .menu[open] nav { animation: unroll .28s var(--ease); }
+  .menu summary .icon { animation: pop .2s ease-out; }
+  .appointment, .popover { transition: opacity .2s, translate .28s var(--ease), overlay .28s allow-discrete, display .28s allow-discrete; }
+  .appointment::backdrop { transition: opacity .28s, overlay .28s allow-discrete, display .28s allow-discrete; }
+  .appointment:not([open]), .appointment:not([open])::backdrop { opacity: 0; }
+  .appointment:not([open]), .popover:not(:popover-open) { pointer-events: none; }
+  .appointment:not([open]) { translate: 0 16px; }
+  .popover:not(:popover-open) { opacity: 0; translate: 0 -8px; }
+  @starting-style {
+    .appointment[open] { opacity: 0; translate: 0 24px; }
+    .appointment[open]::backdrop { opacity: 0; }
+    .popover:popover-open { opacity: 0; translate: 0 -8px; }
+  }
+  .appointment.moved [data-view] { animation: step-in .24s var(--ease); }
+  .appointment.moved[data-direction='back'] [data-view] { --from: -14px; }
+  .calendar td button { transition: background-color var(--fast), border-color var(--fast); }
+
+  /* 8. Questions open at their own height where the browser can animate it. */
+  .faq summary::after { transition: rotate .28s var(--ease); }
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+    .faq details::details-content { height: 0; overflow: clip; transition: height .3s var(--ease), content-visibility .3s allow-discrete; }
+    .faq details[open]::details-content { height: auto; }
+  }
+}

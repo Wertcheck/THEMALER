@@ -1,0 +1,18 @@
+{
+  "_hinweis": "Preise erst nach kaufmännischer Freigabe eintragen und validated=true setzen. Ohne Freigabe wird niemals eine Kostenschätzung angezeigt.",
+  "version": "0",
+  "validated": false,
+  "validatedBy": null,
+  "validatedAt": null,
+  "currency": "EUR",
+  "vatRate": 0.19,
+  "rangeSpread": 0.15,
+  "conditionFactors": { "good": null, "worn": null, "damaged": null },
+  "services": {
+    "interior": { "netPerSqm": null, "netMinimum": null },
+    "facade": { "netPerSqm": null, "netMinimum": null },
+    "wallpaper": { "netPerSqm": null, "netMinimum": null },
+    "lacquer": { "netPerSqm": null, "netMinimum": null },
+    "coating": { "netPerSqm": null, "netMinimum": null }
+  }
+}

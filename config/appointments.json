@@ -1,0 +1,14 @@
+{
+  "_hinweis": "Regeln für Terminwünsche, keine echten Verfügbarkeiten. Alle Werte sind Vorschläge und vom Inhaber zu bestätigen; erst mit \"approved\": true erscheint die Terminanfrage im Produktivbetrieb. weekdays: 1 = Montag … 7 = Sonntag. closedDates: Betriebsferien und regionale Feiertage (JJJJ-MM-TT); bundesweite Feiertage sind bereits ausgenommen.",
+  "approved": false,
+  "enabledTypes": ["site_visit", "phone_call"],
+  "weekdays": [1, 2, 3, 4, 5],
+  "windows": [
+    { "id": "morning", "label": "Vormittag", "from": "08:00", "to": "12:00" },
+    { "id": "afternoon", "label": "Nachmittag", "from": "12:00", "to": "17:00" }
+  ],
+  "leadDays": 1,
+  "horizonDays": 60,
+  "closedDates": [],
+  "retentionDays": 90
+}

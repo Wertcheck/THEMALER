@@ -1,0 +1,53 @@
+{
+  "_hinweis": "Bewertungen nur mit dokumentierter Freigabe (approvedAt + consentReference). Referenzen mit kind=visualisation sind als Beispielvisualisierung gekennzeichnet.",
+  "testimonials": [],
+  "references": [
+    {
+      "image": "ref-accent",
+      "title": "Akzentwand in Anthrazit",
+      "category": "Innenanstrich",
+      "kind": "visualisation",
+      "width": 752,
+      "height": 940,
+      "widths": [
+        480,
+        752
+      ]
+    },
+    {
+      "image": "ref-facade",
+      "title": "Fassadenanstrich",
+      "category": "Fassadenarbeiten",
+      "kind": "visualisation",
+      "width": 307,
+      "height": 215
+    },
+    {
+      "image": "ref-light",
+      "title": "Strukturputz mit Lichtkante",
+      "category": "Gestaltung",
+      "kind": "visualisation",
+      "width": 253,
+      "height": 177
+    },
+    {
+      "image": "ref-surface",
+      "title": "Betonoptik",
+      "category": "Oberflächen",
+      "kind": "visualisation",
+      "width": 253,
+      "height": 177
+    },
+    {
+      "image": "ref-detail",
+      "title": "Glätten und Schleifen",
+      "category": "Untergrundvorbereitung",
+      "kind": "visualisation",
+      "width": 253,
+      "height": 177
+    }
+  ],
+  "beforeAfter": {
+    "kind": "visualisation"
+  }
+}
